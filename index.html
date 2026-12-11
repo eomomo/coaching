@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dating coach landing page</title>
+<meta name="claude:search" content="A one-page website for a dating coach, built to turn visitors into booked intro calls. It opens on an illustrated café table at dusk under string lights, with a Schedule an Intro Call button repeated through the page. Sections cover how coaching works, packages, the coach's approach, FAQ and a closing call to action. Also known as a coaching landing page, booking page or personal services website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--wine:#5b1730;--wine2:#3e0f20;
+--bg:light-dark(#fff8f5,#1c0a12);
+--ink:light-dark(#2a1017,#f8e9ec);
+--soft:light-dark(#6c4a52,#d9bcc3);
+--blush:light-dark(#f8dcd6,#2c111c);
+--card:light-dark(#ffffff,#26101a);
+--line:light-dark(#efd3cf,#3d1c29);
+--coral:#ff6a55;--coral-ink:#2a0a10}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 28px;border-radius:999px;background:var(--coral);color:var(--coral-ink);font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 20px -8px #ff6a55aa}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px -8px #ff6a55cc}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor;box-shadow:none}
+.btn svg{width:20px;height:20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--wine2);color:#fbe9ec;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-family:"DM Serif Display",Georgia,serif;font-size:24px;text-decoration:none;margin-right:auto}
+.logo i{color:var(--coral);font-style:italic}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;opacity:.85;font-size:15px}
+nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--wine);color:#fbe9ec;padding-top:clamp(36px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,88px)}
+.hero p{font-size:19px;color:#f1cfd5}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero .note{font-size:14px;color:#d9a9b3;margin-top:14px}
+.hero .art{align-self:end}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .copy{padding-bottom:0}}
+
+/* strip */
+.strip{background:var(--coral);color:var(--coral-ink);padding:18px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:center;font-weight:500}
+
+/* who */
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+.who ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.who li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.who li svg{flex:none;width:26px;height:26px;color:var(--coral);margin-top:2px}
+@media(max-width:860px){.who .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.how{background:var(--blush)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:36px;counter-reset:s}
+.step{position:relative;padding-top:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--wine);color:#fbe9ec;display:grid;place-items:center;font-family:"DM Serif Display",serif;font-size:24px}
+.step::after{content:"";position:absolute;top:24px;left:60px;right:-10px;height:2px;background:var(--wine);opacity:.25}
+.step:last-child::after{display:none}
+.step p{color:var(--soft);margin:0}
+
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px;margin-top:36px;align-items:stretch}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.pkg.feat{background:var(--wine);color:#fbe9ec;border-color:var(--wine)}
+.pkg .tag{align-self:flex-start;background:var(--coral);color:var(--coral-ink);font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.pkg .price{font-family:"DM Serif Display",serif;font-size:44px;line-height:1;margin:6px 0 4px}
+.pkg .per{font-size:14px;opacity:.75;margin-bottom:18px}
+.pkg ul{padding-left:1.1em;margin:0 0 24px;flex:1}
+.pkg li{margin-bottom:6px}
+.pkg .btn{width:100%}
+.pkg:not(.feat) .btn{background:var(--wine);color:#fbe9ec;box-shadow:none}
+.sample{font-size:13px;color:var(--soft);margin-top:16px}
+
+/* about */
+.about{background:var(--wine2);color:#fbe9ec}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about p{color:#f1cfd5}
+.portrait{aspect-ratio:4/5;border-radius:200px 200px 24px 24px;background:linear-gradient(#7a2440,#4a1226);display:grid;place-items:center;color:#e8b8c2;text-align:center;font-size:15px;padding:24px;border:2px dashed #a8566c}
+.portrait svg{width:72px;height:72px;margin:0 auto 10px;opacity:.7}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;margin-top:24px}
+.vals div{border-top:2px solid var(--coral);padding-top:12px}
+.vals b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:22px;margin-bottom:4px}
+.vals span{color:#e2b5bf;font-size:15px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
+
+/* stories placeholder */
+.stories .box{border:2px dashed var(--line);border-radius:24px;padding:clamp(24px,4vw,48px);text-align:center;color:var(--soft)}
+.stories .box p{margin-inline:auto}
+
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;font-weight:400;color:var(--coral);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* final */
+.final{background:var(--coral);color:var(--coral-ink);text-align:center}
+.final p{margin-inline:auto;font-size:19px}
+.final .btn{background:var(--wine2);color:#fbe9ec;box-shadow:none;margin-top:12px}
+
+footer{background:var(--wine2);color:#d9a9b3;font-size:14px;padding:32px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer .logo{color:#fbe9ec;font-size:20px;margin:0}
+
+/* booking dialog */
+dialog{border:0;border-radius:24px;padding:0;max-width:min(480px,92vw);background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px #0008}
+dialog::backdrop{background:#1c0a12b3}
+dialog .in{padding:28px}
+dialog h3{margin-bottom:.3em}
+dialog p{color:var(--soft);font-size:16px}
+dialog .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Gateway <i>Coaching</i></a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#packages">Packages</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn book" href="#book">Schedule an Intro Call</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Stop swiping in circles. Start dating with intention.</h1>
+      <p>One-on-one dating coaching for people who are ready for something real. We'll sharpen your profile, calm the first-date nerves, and get clear on what you actually want, so the right person can find you.</p>
+      <div class="ctas">
+        <a class="btn book" href="#book">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+          Schedule an Intro Call
+        </a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="note">Free · 20 minutes · No pressure, no sales pitch</div>
+    </div>
+
+    <svg class="art" viewBox="0 0 600 520" role="img" aria-label="Illustration of a café table for two at dusk under string lights, with two coffee cups and a small vase with a rose">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d2846"/><stop offset="1" stop-color="#e2735f"/></linearGradient>
+        <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd59a"/><stop offset="1" stop-color="#ff9a6b"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+        <clipPath id="arch"><path d="M40 520V230a260 210 0 0 1 520 0v290z"/></clipPath>
+      </defs>
+      <g clip-path="url(#arch)">
+        <rect width="600" height="520" fill="url(#sky)"/>
+        <circle cx="430" cy="300" r="70" fill="#ffc38a" opacity=".9"/>
+        <path d="M40 360q80-40 150-10t160-20 210 10v180H40z" fill="#9b3a50" opacity=".7"/>
+        <path d="M40 395q120-30 230-5t290-15v145H40z" fill="#6e1f36"/>
+        <!-- building windows far -->
+        <g fill="#4f1527"><rect x="70" y="300" width="70" height="120"/><rect x="460" y="280" width="90" height="140"/></g>
+        <g fill="url(#win)"><rect x="82" y="314" width="18" height="22"/><rect x="110" y="314" width="18" height="22"/><rect x="82" y="350" width="18" height="22"/><rect x="474" y="296" width="20" height="24"/><rect x="510" y="296" width="20" height="24"/><rect x="510" y="334" width="20" height="24"/></g>
+        <!-- string lights -->
+        <path d="M20 120q140 90 290 40t300 60" fill="none" stroke="#2a0a14" stroke-width="2"/>
+        <path d="M20 190q150 70 290 20t300 40" fill="none" stroke="#2a0a14" stroke-width="2" opacity=".6"/>
+        <g id="bulbs"></g>
+        <!-- ground -->
+        <rect y="440" width="600" height="80" fill="#3e0f20"/>
+      </g>
+      <!-- table shadow -->
+      <ellipse cx="300" cy="500" rx="190" ry="16" fill="#2a0a14" opacity=".55"/>
+      <!-- chairs -->
+      <g fill="#2a0a14">
+        <path d="M92 300c0-20 50-20 50 0v110h-8V312h-34v98h-8z"/><rect x="84" y="400" width="74" height="10" rx="4"/><rect x="88" y="410" width="6" height="88"/><rect x="148" y="410" width="6" height="88"/>
+        <path d="M458 300c0-20 50-20 50 0v110h-8V312h-34v98h-8z"/><rect x="442" y="400" width="74" height="10" rx="4"/><rect x="446" y="410" width="6" height="88"/><rect x="506" y="410" width="6" height="88"/>
+      </g>
+      <!-- table -->
+      <rect x="292" y="392" width="16" height="104" fill="#2a0a14"/>
+      <path d="M250 496h100l-12-8h-76z" fill="#2a0a14"/>
+      <ellipse cx="300" cy="388" rx="170" ry="26" fill="#f6e3dc"/>
+      <path d="M130 388a170 26 0 0 0 340 0v8a170 26 0 0 1-340 0z" fill="#c9a49b"/>
+      <!-- candle glow -->
+      <circle cx="300" cy="330" r="80" fill="url(#glow)" opacity=".55"/>
+      <!-- vase + rose -->
+      <path d="M290 382c-6-14-4-30 4-38h12c8 8 10 24 4 38z" fill="#ffd2c6" opacity=".9"/>
+      <path d="M300 346c2-24-6-42 0-58" fill="none" stroke="#3f6b3a" stroke-width="3"/>
+      <path d="M300 312q-18-6-20 6 14 4 20-6" fill="#3f6b3a"/>
+      <circle cx="300" cy="282" r="14" fill="#e2384d"/><path d="M290 280q10-12 20 0q-10 8-20 0" fill="#b81f37"/>
+      <!-- cups -->
+      <g>
+        <path d="M196 352h52l-6 30h-40z" fill="#fff"/><path d="M248 358q14 0 12 10t-14 8" fill="none" stroke="#fff" stroke-width="5"/>
+        <ellipse cx="222" cy="352" rx="26" ry="5" fill="#6b3a28"/><ellipse cx="222" cy="384" rx="34" ry="5" fill="#e9cfc7"/>
+        <path d="M214 340q-6-10 2-20t0-20M228 342q-6-10 2-20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+      </g>
+      <g>
+        <path d="M352 352h52l-6 30h-40z" fill="#fff"/><path d="M352 358q-14 0-12 10t14 8" fill="none" stroke="#fff" stroke-width="5"/>
+        <ellipse cx="378" cy="352" rx="26" ry="5" fill="#6b3a28"/><ellipse cx="378" cy="384" rx="34" ry="5" fill="#e9cfc7"/>
+        <path d="M372 340q-6-10 2-20t0-20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+      </g>
+      <!-- arch frame -->
+      <path d="M40 520V230a260 210 0 0 1 520 0v290" fill="none" stroke="#ffb4a0" stroke-width="3" opacity=".5"/>
+    </svg>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span>Profile &amp; photo makeovers</span>
+    <span>First-date confidence</span>
+    <span>Texting that leads somewhere</span>
+    <span>Breaking old patterns</span>
+  </div>
+</div>
+
+<section class="who band" id="who">
+  <div class="wrap">
+    <div>
+      <h2>Coaching for the dater who's tired of "almost"</h2>
+      <p>You're thoughtful, you have a full life, and you're ready to share it. But the apps feel like a second job, dates fizzle after the first drink, or you keep ending up with the same kind of wrong person.</p>
+      <p>That's not a you problem. It's a strategy problem, and strategy can be learned.</p>
+    </div>
+    <ul id="fit"></ul>
+  </div>
+</section>
+
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p>A simple path from your first call to dates you actually look forward to.</p>
+    <div class="steps" id="steps"></div>
+    <div style="margin-top:40px"><a class="btn book" href="#book">Schedule an Intro Call</a></div>
+  </div>
+</section>
+
+<section class="band" id="packages">
+  <div class="wrap">
+    <h2>Coaching packages</h2>
+    <p>Every package starts with a free intro call, so we can make sure we're a good fit before you commit to anything.</p>
+    <div class="pk" id="pk"></div>
+    <div class="sample">Sample packages and prices, shown for layout. Replace with your own.</div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div class="portrait">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        Your photo here<br>A warm, natural headshot works best
+      </div>
+    </div>
+    <div>
+      <h2>Hi, I'm Etinosa.</h2>
+      <p>I help people date with more clarity and less exhaustion. My approach is practical and kind: we look honestly at what's been happening, keep what's working, and build new habits that feel like you on a good day.</p>
+      <p>Use this space for your story: why you became a coach, who you love working with, and any training or background you want clients to know about.</p>
+      <div class="vals" id="vals"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stories band">
+  <div class="wrap">
+    <div class="box">
+      <h2>Client stories</h2>
+      <p>Add real client testimonials here once you have permission to share them. Even a first name and one sentence builds a lot of trust.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <div>
+      <h2>Questions people ask before booking</h2>
+      <p>Still unsure? That's exactly what the intro call is for.</p>
+      <a class="btn book" href="#book">Schedule an Intro Call</a>
+    </div>
+    <div id="qs"></div>
+  </div>
+</section>
+
+<section class="final band" id="book-cta">
+  <div class="wrap">
+    <h2>Your next great date starts with a conversation</h2>
+    <p>Book a free 20-minute intro call. Tell me where you're stuck, and you'll leave with at least one thing you can try this week, whether or not we work together.</p>
+    <a class="btn book" href="#book">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+      Schedule an Intro Call
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Gateway <i style="color:var(--coral)">Coaching</i></span>
+    <span>Sample name and copy: replace with your own before launch.</span>
+    <span>© <span id="yr"></span></span>
+  </div>
+</footer>
+
+<dialog id="dlg">
+  <div class="in">
+    <h3>Booking link coming soon</h3>
+    <p>The Calendly calendar isn't connected yet. Once it is, this button will open your booking page directly.</p>
+    <p>To connect it, set <b>CALENDLY_URL</b> at the top of the page's script to your Calendly link.</p>
+    <div class="row"><button class="btn" id="close">Got it</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+  // Paste your Calendly link here, e.g. "https://calendly.com/your-name/intro-call"
+  const CALENDLY_URL = "";
+
+  const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg>';
+  const fit=[
+    ["You're getting matches, but not the right ones","We'll rework your profile so it attracts people who fit your life."],
+    ["Conversations die in the chat","Learn to move from messages to a real plan without overthinking it."],
+    ["First dates rarely turn into second dates","Practise showing up relaxed, curious and genuinely yourself."],
+    ["You're back after a breakup or a long break","Rebuild confidence and get current on how dating works now."]
+  ];
+  document.getElementById('fit').innerHTML=fit.map(([t,d])=>`<li>${check}<div><b>${t}</b><br><span style="color:var(--soft)">${d}</span></div></li>`).join('');
+
+  const steps=[
+    ["Free intro call","20 minutes to talk about where you are, what you want, and whether coaching is the right next step."],
+    ["Your dating game plan","We map out goals, deal-breakers and the habits that have been getting in your way."],
+    ["Coaching sessions","Hands-on work: profile and photo review, message strategy, date debriefs and role-play."],
+    ["Date with confidence","You head out with a clear plan and someone in your corner between sessions."]
+  ];
+  document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const pk=[
+    {n:"Profile Refresh",p:"$249",per:"one-time",f:["90-minute strategy session","Full profile and bio rewrite","Photo selection guidance","Opening-message templates"]},
+    {n:"Dating Reset",p:"$795",per:"6 weeks",tag:"Most popular",feat:1,f:["Six 1:1 coaching sessions","Everything in Profile Refresh","Date prep and debriefs","Message support between sessions"]},
+    {n:"Relationship Ready",p:"$1,450",per:"3 months",f:["Twelve 1:1 coaching sessions","Pattern and attachment work","Priority message support","Early relationship guidance"]}
+  ];
+  document.getElementById('pk').innerHTML=pk.map(o=>`<div class="pkg${o.feat?' feat':''}">${o.tag?`<span class="tag">${o.tag}</span>`:''}<h3>${o.n}</h3><div class="price">${o.p}</div><div class="per">${o.per}</div><ul>${o.f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn book" href="#book">Schedule an Intro Call</a></div>`).join('');
+
+  const vals=[["Honest","Kind, direct feedback you won't get from friends."],["Practical","Tools you can use on your very next date."],["Judgment-free","Every story and every history is welcome."]];
+  document.getElementById('vals').innerHTML=vals.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+  const qs=[
+    ["What happens on the intro call?","We talk for about 20 minutes about your dating life, what you'd like to change, and how coaching could help. If it's a fit, I'll suggest a package. If not, I'll point you to something that might suit you better."],
+    ["Is coaching done online?","Yes. Sessions are held over video, so you can join from anywhere that's comfortable for you."],
+    ["Do you work with all orientations and ages?","Yes. Coaching is for anyone who wants a healthier, more intentional dating life."],
+    ["Is this therapy?","No. Coaching is forward-focused and practical. If something comes up that's better suited to a licensed therapist, I'll say so and help you find support."],
+    ["What if I'm not on dating apps?","That's fine. We can work on meeting people through friends, events and everyday life, or decide together whether apps make sense for you."]
+  ];
+  document.getElementById('qs').innerHTML=qs.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Bulbs along the string lights
+  const g=document.getElementById('bulbs');
+  const pts=[[60,140],[120,168],[180,180],[240,175],[300,162],[360,150],[420,152],[480,166],[540,184],[80,206],[160,226],[240,222],[320,206],[400,200],[480,212]];
+  g.innerHTML=pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="14" fill="#ffe7b0" opacity=".25"/><circle cx="${x}" cy="${y}" r="${i<9?5:4}" fill="#ffe3a3"/>`).join('');
+
+  // Booking buttons
+  const dlg=document.getElementById('dlg');
+  document.getElementById('close').addEventListener('click',()=>dlg.close());
+  for(const b of document.querySelectorAll('.book')){
+    if(CALENDLY_URL){b.href=CALENDLY_URL;b.target='_blank';b.rel='noopener';}
+    else b.addEventListener('click',e=>{e.preventDefault();dlg.showModal();});
+  }
+}
+</script>
+</body>
+</html>
